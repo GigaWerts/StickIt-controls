@@ -1,0 +1,90 @@
+STICK IT TO THE MAN - configuracao de controles (InputManager do Unity)
+Fonte (binario): StickIt_Data/mainData
+
+======================================================================
+MAPEAMENTO FINAL - DUALS HOCK 4 (ordem nativa HID, como o Wine entrega)
+======================================================================
+Pular ................. X  (botao 1)
+Agarrar/lancar braco .. R1 (botao 5) e R2 (eixo Ry=4)
+Ler mentes (segurar) .. L1 (botao 4) e L2 (eixo Rx=3)
+Inventario de adesivos  Quadrado (0) / Circulo (2)
+Mapa .................. Triangulo (3) e Share (8)
+Pausa ................. Options (botao 9)
+Mirar ................. analogico direito (eixos 2 e 5)
+Menu .................. analogico esquerdo; X confirma, O volta
+
+======================================================================
+TODOS OS EIXOS
+======================================================================
+Horizontal Movement [Run Key Right]
+    tecla/botao | axis=0 joy=1 invertido=nao dead=0.82 sens=1000.00
+    neg='a' pos='d' alt neg='' alt pos=''
+Vertical Movement  [Run Key Up]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='s' pos='w' alt neg='' alt pos=''
+Horizontal Movement [Run Axis Left/Right]
+    joystick (eixo) | axis=0 joy=1 invertido=nao dead=0.15 sens=1.00
+    neg='' pos='' alt neg='' alt pos=''
+Vertical Movement  [Run Axis Up/Down]
+    joystick (eixo) | axis=1 joy=1 invertido=sim dead=0.15 sens=1.00
+    neg='' pos='' alt neg='' alt pos=''
+Horizontal Aim     [Arm Axis Left/Right]
+    joystick (eixo) | axis=2 joy=1 invertido=nao dead=0.12 sens=1.00
+    neg='' pos='' alt neg='4' alt pos='6'
+Vertical Aim       [Arm Axis Up/Down]
+    joystick (eixo) | axis=5 joy=1 invertido=sim dead=0.12 sens=1.00
+    neg='' pos='' alt neg='8' alt pos='5'
+Jump               [Jump]
+    tecla/botao | axis=0 joy=1 invertido=nao dead=0.00 sens=1000.00
+    neg='' pos='space' alt neg='' alt pos='joystick 1 button 1'
+Fire               [Launch Arm Key]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='' pos='tab' alt neg='' alt pos='joystick 1 button 5'
+Fire Axis          [Launch Arm Axis]
+    joystick (eixo) | axis=4 joy=1 invertido=nao dead=0.20 sens=3.00
+    neg='' pos='' alt neg='' alt pos=''
+Brain On           [Mindread Key]
+    tecla/botao | axis=6 joy=1 invertido=nao dead=0.30 sens=1000.00
+    neg='' pos='e' alt neg='' alt pos='joystick 1 button 4'
+Brain Power        [Mindread Axis]
+    joystick (eixo) | axis=3 joy=1 invertido=nao dead=0.10 sens=1.50
+    neg='' pos='' alt neg='' alt pos=''
+InventoryChose     [Inv Key Right]
+    tecla/botao | axis=5 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='page up' pos='page down' alt neg='joystick 1 button 0' alt pos='joystick 1 button 2'
+InventoryChose     [Inv Axis]
+    joystick (eixo) | axis=9 joy=1 invertido=nao dead=0.30 sens=1.00
+    neg='' pos='' alt neg='' alt pos=''
+InventoryChose     [Inv Scroll Wheel]
+    mouse (eixo) | axis=2 joy=1 invertido=nao dead=0.30 sens=1.00
+    neg='' pos='' alt neg='' alt pos=''
+Start              [Menu]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='' pos='escape' alt neg='' alt pos='joystick 1 button 9'
+Map                [Map]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.30 sens=1000.00
+    neg='' pos='m' alt neg='joystick 1 button 8' alt pos='joystick 1 button 3'
+Skip Cutscene      [Skip Cutscene]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.30 sens=1000.00
+    neg='' pos='backspace' alt neg='' alt pos='joystick 1 button 8'
+GUI Horizontal     [Menu Key Right]
+    tecla/botao | axis=0 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='left' pos='right' alt neg='' alt pos=''
+GUI Vertical       [Menu Key Up]
+    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='down' pos='up' alt neg='joystick 1 button 12' alt pos='joystick 1 button 10'
+GUI Horizontal     [Menu Axis Right/Left]
+    joystick (eixo) | axis=0 joy=1 invertido=nao dead=0.30 sens=1.00
+    neg='left' pos='right' alt neg='' alt pos=''
+GUI Vertical       [Menu Axis Up/Down]
+    joystick (eixo) | axis=1 joy=1 invertido=sim dead=0.30 sens=1.00
+    neg='down' pos='up' alt neg='' alt pos=''
+GUI Vertical       [Inv Scroll Wheel]
+    mouse (eixo) | axis=2 joy=1 invertido=nao dead=0.30 sens=1.00
+    neg='' pos='' alt neg='' alt pos=''
+GUI Back           [Menu Back]
+    tecla/botao | axis=9 joy=1 invertido=nao dead=0.50 sens=1000.00
+    neg='' pos='backspace' alt neg='' alt pos='joystick 1 button 2'
+GUI Chose          [Menu Select]
+    tecla/botao | axis=0 joy=1 invertido=nao dead=0.00 sens=1000.00
+    neg='' pos='return' alt neg='' alt pos='joystick 1 button 1'
