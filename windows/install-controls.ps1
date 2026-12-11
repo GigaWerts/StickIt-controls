@@ -1,21 +1,25 @@
 # ============================================================
 #  Stick it to the Man - DualShock 4 controls (Windows)
-#  Installs the fixed mainData and removes the launcher overrides.
-#  Usage: powershell -ExecutionPolicy Bypass -File install-controls.ps1 -GameDir "D:\Games\StickItToTheMan"
-#  (omit -GameDir to auto-detect)
+#  Installs the chosen mainData layout and removes launcher overrides.
+#  Usage:
+#    powershell -ExecutionPolicy Bypass -File install-controls.ps1 -Layout xinput  -GameDir "D:\Games\StickItToTheMan"
+#    powershell -ExecutionPolicy Bypass -File install-controls.ps1 -Layout dinput -GameDir "D:\Games\StickItToTheMan"
+#  (without -GameDir the script tries to find it; without -Layout it uses xinput)
 # ============================================================
 param(
-    [string]$GameDir = ""
+    [string]$GameDir = "",
+    [ValidateSet("xinput","dinput")]
+    [string]$Layout = "xinput"
 )
 
 $ErrorActionPreference = "Stop"
 $RegPath = "HKCU:\Software\Zoink Games\Stick It To The Man!"
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$SrcMainData = Join-Path $Here "mainData"
+$SrcMainData = Join-Path $Here ("mainData-" + $Layout)
 
 function Fail($msg) { Write-Host ""; Write-Host "ERROR: $msg" -ForegroundColor Red; exit 1 }
 
-if (-not (Test-Path $SrcMainData)) { Fail "mainData not found in the package folder." }
+if (-not (Test-Path $SrcMainData)) { Fail "mainData-$Layout not found in the package folder." }
 
 if (-not $GameDir) {
     $cands = @()
@@ -42,12 +46,12 @@ $bak = Join-Path $DataDir ("mainData.bak-" + $stamp)
 Copy-Item -LiteralPath $DstMainData -Destination $bak -Force
 Write-Host "Backup created: $bak"
 
-# 2) install the fixed mainData
+# 2) install chosen mainData
 try { Set-ItemProperty -LiteralPath $DstMainData -Name IsReadOnly -Value $false } catch {}
 Copy-Item -LiteralPath $SrcMainData -Destination $DstMainData -Force
-Write-Host "Fixed mainData installed at: $DstMainData"
+Write-Host "mainData ($Layout) installed at: $DstMainData"
 
-# 3) remove "__Input" overrides written by the Unity launcher
+# 3) remove "__Input" launcher overrides
 $removed = 0
 if (Test-Path $RegPath) {
     $props = (Get-ItemProperty -Path $RegPath).PSObject.Properties |
@@ -57,8 +61,13 @@ if (Test-Path $RegPath) {
         $removed++
     }
 }
-Write-Host "Removed '__Input' overrides from the registry: $removed"
+Write-Host "Launcher '__Input' overrides removed: $removed"
 Write-Host ""
-Write-Host "Done! Start the game and test:" -ForegroundColor Green
+Write-Host "Done! Launch the game and test:" -ForegroundColor Green
 Write-Host "  X=jump  R1/R2=grab  L1/L2=mind read  Square/Circle=stickers"
 Write-Host "  Triangle=map  Options=pause  right stick=aim"
+if ($Layout -eq "xinput") {
+    Write-Host "  (XInput layout: use DS4Windows/Steam Input enabled)"
+} else {
+    Write-Host "  (DirectInput layout: DS4 plugged directly, no DS4Windows/Steam Input)"
+}

@@ -1,90 +1,146 @@
-STICK IT TO THE MAN - configuracao de controles (InputManager do Unity)
-Fonte (binario): StickIt_Data/mainData
+STICK IT TO THE MAN - CONTROLLER CONFIGURATION (Unity 4.3 / InputManager)
+Files: StickIt_Data/mainData (active)  |  mainData.pronto (reference copy)
 
-======================================================================
-MAPEAMENTO FINAL - DUALS HOCK 4 (ordem nativa HID, como o Wine entrega)
-======================================================================
-Pular ................. X  (botao 1)
-Agarrar/lancar braco .. R1 (botao 5) e R2 (eixo Ry=4)
-Ler mentes (segurar) .. L1 (botao 4) e L2 (eixo Rx=3)
-Inventario de adesivos  Quadrado (0) / Circulo (2)
-Mapa .................. Triangulo (3) e Share (8)
-Pausa ................. Options (botao 9)
-Mirar ................. analogico direito (eixos 2 e 5)
-Menu .................. analogico esquerdo; X confirma, O volta
+==============================================================================
+SUMMARY
+==============================================================================
+- The game is Unity 4.3.2f1 and, on Windows/Wine, reads the pad through
+  XINPUT (xinput1_3.dll). DirectInput is only a fallback.
+- The DualShock 4 declares its usages in Sony's order:
+    X/Y   = left stick
+    Z/Rz  = right stick
+    Rx/Ry = triggers L2/R2
+- Wine's XInput assumes an Xbox layout:
+    Z  -> left trigger  (LT)
+    Rz -> right trigger (RT)
+    Rx -> right stick X (ThumbRX)
+    Ry -> right stick Y (ThumbRY)
+  With Wine's default (hidraw), the right stick lands on the triggers and the
+  triggers land on the right stick (and the resting trigger at ~0.5 makes the
+  character "walk by itself").
+- FIX: make Wine expose the DS4 through the SDL backend as a standard XInput
+  gamepad (XUSB descriptor: X,Y,Rx,Ry,Z,Rz). This is done in the prefix
+  registry (WineBus), not in the game.
+- With that configuration, USB and Bluetooth use the SAME mapping (XInput).
 
-======================================================================
-TODOS OS EIXOS
-======================================================================
-Horizontal Movement [Run Key Right]
-    tecla/botao | axis=0 joy=1 invertido=nao dead=0.82 sens=1000.00
-    neg='a' pos='d' alt neg='' alt pos=''
-Vertical Movement  [Run Key Up]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='s' pos='w' alt neg='' alt pos=''
-Horizontal Movement [Run Axis Left/Right]
-    joystick (eixo) | axis=0 joy=1 invertido=nao dead=0.15 sens=1.00
-    neg='' pos='' alt neg='' alt pos=''
-Vertical Movement  [Run Axis Up/Down]
-    joystick (eixo) | axis=1 joy=1 invertido=sim dead=0.15 sens=1.00
-    neg='' pos='' alt neg='' alt pos=''
-Horizontal Aim     [Arm Axis Left/Right]
-    joystick (eixo) | axis=2 joy=1 invertido=nao dead=0.12 sens=1.00
-    neg='' pos='' alt neg='4' alt pos='6'
-Vertical Aim       [Arm Axis Up/Down]
-    joystick (eixo) | axis=5 joy=1 invertido=sim dead=0.12 sens=1.00
-    neg='' pos='' alt neg='8' alt pos='5'
-Jump               [Jump]
-    tecla/botao | axis=0 joy=1 invertido=nao dead=0.00 sens=1000.00
-    neg='' pos='space' alt neg='' alt pos='joystick 1 button 1'
-Fire               [Launch Arm Key]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='' pos='tab' alt neg='' alt pos='joystick 1 button 5'
-Fire Axis          [Launch Arm Axis]
-    joystick (eixo) | axis=4 joy=1 invertido=nao dead=0.20 sens=3.00
-    neg='' pos='' alt neg='' alt pos=''
-Brain On           [Mindread Key]
-    tecla/botao | axis=6 joy=1 invertido=nao dead=0.30 sens=1000.00
-    neg='' pos='e' alt neg='' alt pos='joystick 1 button 4'
-Brain Power        [Mindread Axis]
-    joystick (eixo) | axis=3 joy=1 invertido=nao dead=0.10 sens=1.50
-    neg='' pos='' alt neg='' alt pos=''
-InventoryChose     [Inv Key Right]
-    tecla/botao | axis=5 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='page up' pos='page down' alt neg='joystick 1 button 0' alt pos='joystick 1 button 2'
-InventoryChose     [Inv Axis]
-    joystick (eixo) | axis=9 joy=1 invertido=nao dead=0.30 sens=1.00
-    neg='' pos='' alt neg='' alt pos=''
-InventoryChose     [Inv Scroll Wheel]
-    mouse (eixo) | axis=2 joy=1 invertido=nao dead=0.30 sens=1.00
-    neg='' pos='' alt neg='' alt pos=''
-Start              [Menu]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='' pos='escape' alt neg='' alt pos='joystick 1 button 9'
-Map                [Map]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.30 sens=1000.00
-    neg='' pos='m' alt neg='joystick 1 button 8' alt pos='joystick 1 button 3'
-Skip Cutscene      [Skip Cutscene]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.30 sens=1000.00
-    neg='' pos='backspace' alt neg='' alt pos='joystick 1 button 8'
-GUI Horizontal     [Menu Key Right]
-    tecla/botao | axis=0 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='left' pos='right' alt neg='' alt pos=''
-GUI Vertical       [Menu Key Up]
-    tecla/botao | axis=1 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='down' pos='up' alt neg='joystick 1 button 12' alt pos='joystick 1 button 10'
-GUI Horizontal     [Menu Axis Right/Left]
-    joystick (eixo) | axis=0 joy=1 invertido=nao dead=0.30 sens=1.00
-    neg='left' pos='right' alt neg='' alt pos=''
-GUI Vertical       [Menu Axis Up/Down]
-    joystick (eixo) | axis=1 joy=1 invertido=sim dead=0.30 sens=1.00
-    neg='down' pos='up' alt neg='' alt pos=''
-GUI Vertical       [Inv Scroll Wheel]
-    mouse (eixo) | axis=2 joy=1 invertido=nao dead=0.30 sens=1.00
-    neg='' pos='' alt neg='' alt pos=''
-GUI Back           [Menu Back]
-    tecla/botao | axis=9 joy=1 invertido=nao dead=0.50 sens=1000.00
-    neg='' pos='backspace' alt neg='' alt pos='joystick 1 button 2'
-GUI Chose          [Menu Select]
-    tecla/botao | axis=0 joy=1 invertido=nao dead=0.00 sens=1000.00
-    neg='' pos='return' alt neg='' alt pos='joystick 1 button 1'
+==============================================================================
+1) ACTIVE MAPPING - XINPUT (SDL) MODE  [mainData / mainData-xinput]
+==============================================================================
+Action                    Control
+------------------------------------------------------------------------------
+Walk                      left stick (axes 0 and 1)
+Aim the arm               right stick (axis 3 = horizontal, 4 = vertical)
+Jump / confirm            Cross      (button 0)
+Back / cancel             Circle     (button 1)
+Previous/next sticker     Square (2) / Circle (1)
+Map                       Triangle (3) and Share (6)
+Grab / launch arm         R1 (5) + R2 (axis 5)
+Mind read (hold)          L1 (4) + L2 (axis 2)
+Sticker inventory         Square (2) / Circle (1)
+Pause                     Options (7)
+Skip cutscene             Share (6)
+Menu                      left stick; Cross confirms, Circle goes back
+
+XInput axes (how Unity numbers them):
+  axis 0 = left horizontal     axis 1 = left vertical
+  axis 2 = L2 (left trigger)   axis 5 = R2 (right trigger)
+  axis 3 = right horizontal    axis 4 = right vertical
+  (aim vertical uses invert=True; movement vertical uses invert=False)
+
+XInput buttons (how Unity numbers them):
+  0=Cross 1=Circle 2=Square 3=Triangle
+  4=L1 5=R1 6=Share 7=Options 8=L3 9=R3
+  (D-pad = hat/POV, not used by the game)
+
+==============================================================================
+2) ALTERNATIVE MAPPING - DIRECTINPUT (HIDRAW) MODE  [mainData-dinput]
+==============================================================================
+Valid when Wine does NOT have the section 3 settings (factory default) or when
+the pad is read through DirectInput. Sony's native order:
+  buttons: Square=0 Cross=1 Circle=2 Triangle=3 L1=4 R1=5 L2=6 R2=7
+           Share=8 Options=9 L3=10 R3=11
+  axes:    0=left X, 1=left Y, 2=right X (Z), 5=right Y (Rz),
+           3=L2 (Rx), 4=R2 (Ry)
+  aim: axes 2 (horizontal) and 5 (vertical, inverted)
+  grab: R1 (5) + axis 4     mind read: L1 (4) + axis 3
+
+==============================================================================
+3) WINE SETTINGS (game prefix)
+==============================================================================
+Apply to the "Stick it to the Man" prefix (Heroic/Proton):
+
+  [HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WineBus]
+  "Enable SDL"=dword:00000001
+  "DisableInput"=dword:00000001
+
+  [HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WineBus\Devices\054c/09cc]
+  "Hidraw"=dword:00000000
+
+And make sure XInput is NOT disabled:
+  [HKEY_CURRENT_USER\Software\Wine\DllOverrides]
+  (there must be no "xinput1_3" value disabling the DLL)
+
+Commands (game and Heroic closed):
+
+  WINEPREFIX="$HOME/Games/Heroic/Prefixes/Stick it to the Man" \
+  wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" \
+      /v "Enable SDL" /t REG_DWORD /d 1 /f
+
+  WINEPREFIX="$HOME/Games/Heroic/Prefixes/Stick it to the Man" \
+  wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" \
+      /v "DisableInput" /t REG_DWORD /d 1 /f
+
+  WINEPREFIX="$HOME/Games/Heroic/Prefixes/Stick it to the Man" \
+  wine reg add "HKLM\System\CurrentControlSet\Services\WineBus\Devices\054c/09cc" \
+      /v "Hidraw" /t REG_DWORD /d 0 /f
+
+Why:
+- "Hidraw"=0 for device 054c:09cc stops Wine from using the DS4 native HID
+  descriptor (which XInput misinterprets) and lets the SDL backend build a
+  standard XUSB gamepad.
+- "Enable SDL"=1 keeps the SDL backend on.
+- "DisableInput"=1 prevents virtual input devices (Steam Input, uinput) from
+  showing up as a second controller.
+- Closing Steam is not required.
+
+To revert (back to DirectInput/hidraw):
+  wine reg delete "HKLM\System\CurrentControlSet\Services\WineBus\Devices\054c/09cc" /f
+  wine reg add  "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable SDL" /t REG_DWORD /d 1 /f
+  wine reg add  "HKLM\System\CurrentControlSet\Services\WineBus" /v "DisableInput" /t REG_DWORD /d 0 /f
+  and use mainData-dinput.
+
+==============================================================================
+4) TIPS / TROUBLESHOOTING
+==============================================================================
+- Do not re-enable the Unity configuration launcher (displayResolutionDialog).
+  It writes "__Input*" registry values that override mainData.
+  If they appear, remove all "__Input*" values.
+- To change resolution/fullscreen without the launcher, edit these keys in the
+  prefix user.reg: "Screenmanager Resolution Width", "...Height" and
+  "Screenmanager Is Fullscreen mode".
+- Steam may stay open: with the settings above the game reads the SDL gamepad,
+  and Steam virtual pads are ignored by Wine.
+- If the controller ever misbehaves again, check in this order:
+  1) the three WineBus values above;
+  2) whether "xinput1_3" is disabled in DllOverrides;
+  3) whether the game updated and replaced mainData;
+  4) whether there are "__Input*" values in user.reg.
+
+==============================================================================
+5) AXIS DUMP OF THE ACTIVE MAIN DATA
+==============================================================================
+Horizontal Movement [Run Axis Left/Right]  axis=0  invert=no
+Vertical Movement   [Run Axis Up/Down]     axis=1  invert=no
+Horizontal Aim      [Arm Axis Left/Right]  axis=3  invert=no
+Vertical Aim        [Arm Axis Up/Down]     axis=4  invert=yes
+Fire Axis           [Launch Arm Axis]      axis=5
+Brain Power         [Mindread Axis]        axis=2
+Jump                [Jump]                 button 0 (Cross)
+Fire                [Launch Arm Key]       button 5 (R1)
+Brain On            [Mindread Key]         button 4 (L1)
+Start               [Menu]                 button 7 (Options)
+Map                 [Map]                  buttons 6 (Share) / 3 (Triangle)
+Skip Cutscene       [Skip Cutscene]        button 6 (Share)
+InventoryChose      [Inv Key Right]        buttons 2 (Square) / 1 (Circle)
+GUI Chose           [Menu Select]          button 0 (Cross)
+GUI Back            [Menu Back]            button 1 (Circle)
