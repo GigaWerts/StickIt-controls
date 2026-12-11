@@ -45,7 +45,7 @@ XInput axes (how Unity numbers them):
   axis 0 = left horizontal     axis 1 = left vertical
   axis 2 = L2 (left trigger)   axis 5 = R2 (right trigger)
   axis 3 = right horizontal    axis 4 = right vertical
-  (aim vertical uses invert=True; movement vertical uses invert=False)
+  (aim vertical and movement vertical both use invert=True)
 
 XInput buttons (how Unity numbers them):
   0=Cross 1=Circle 2=Square 3=Triangle
@@ -130,7 +130,7 @@ To revert (back to DirectInput/hidraw):
 5) AXIS DUMP OF THE ACTIVE MAIN DATA
 ==============================================================================
 Horizontal Movement [Run Axis Left/Right]  axis=0  invert=no
-Vertical Movement   [Run Axis Up/Down]     axis=1  invert=no
+Vertical Movement   [Run Axis Up/Down]     axis=1  invert=yes
 Horizontal Aim      [Arm Axis Left/Right]  axis=3  invert=no
 Vertical Aim        [Arm Axis Up/Down]     axis=4  invert=yes
 Fire Axis           [Launch Arm Axis]      axis=5
