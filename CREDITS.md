@@ -46,3 +46,10 @@ other rights holders), subject to each store's terms of service.
   communities.
 - To **Epic Games** for the game version and to **UnityPy** (the tool used to
   read the Unity files and adjust `mainData`).
+
+## AI tools
+
+Parts of this package (scripts, documentation and review of the diagnosis) were
+created, revised or documented with the help of AI tools, including
+**OpenCode** (<https://opencode.ai>). Findings were verified against the real
+game; the author remains responsible for the content.

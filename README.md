@@ -296,3 +296,13 @@ to the store's EULA/terms — use at your own risk.
 Provided **“as is”**, without warranties of any kind. There is no sale, mandatory
 donation, advertising or any form of monetization. If any rights holder wants
 this package removed, just ask.
+
+---
+
+## 9. Use of AI
+
+Parts of this package — scripts, documentation and the review of the diagnosis
+above — were created, revised or documented with the help of AI tools,
+including **OpenCode** (<https://opencode.ai>). Every technical finding was
+checked against the real game running on the author's machine; AI assistance
+does not replace that verification.
